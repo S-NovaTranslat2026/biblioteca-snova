@@ -265,7 +265,7 @@ a:hover {
 
 
 <div class="header-info">
-  <div>Última actualización: 12/12/2026 16:36:38</div>
+  <div>Última actualización: 12/12/2026 17:30:20</div>
   <div>Total de la biblioteca: 1451 archivos</div>
 </div>
 
@@ -570,6 +570,81 @@ let letraActiva = null;
 
 let archivoSeleccionado = null;
 
+const referenciasArchivos = [
+    // =========================
+    // TRADUCTORES
+    // =========================
+    {
+        buscar: "LinguaNova",
+        tipo: "traductor",
+        etiqueta: "LN",
+        fondo: "#DCEBFA",
+        texto: "#31577A"
+    },
+    {
+        buscar: "Ultra-Estable",
+        tipo: "traductor",
+        etiqueta: "UE",
+        fondo: "#E9DDF5",
+        texto: "#624477"
+    },
+    {
+        buscar: "RTranslateX",
+        tipo: "traductor",
+        etiqueta: "RTX",
+        fondo: "#F8E9CF",
+        texto: "#78572A"
+    },
+    {
+        buscar: "Dante",
+        tipo: "traductor",
+        etiqueta: "Dante",
+        fondo: "#F7DFE5",
+        texto: "#824456"
+    },
+    {
+        buscar: "GameGlot",
+        tipo: "traductor",
+        etiqueta: "GG",
+        fondo: "#DDECEB",
+        texto: "#315F5B"
+    },
+
+    // =========================
+    // MOTORES
+    // =========================
+    {
+        buscar: "RPGM",
+        tipo: "motor",
+        etiqueta: "RPGM",
+        fondo: "#DDF0E2",
+        texto: "#376448"
+    },
+    {
+        buscar: "Godot",
+        tipo: "motor",
+        etiqueta: "Godot",
+        fondo: "#E3E5FA",
+        texto: "#454B82"
+    }
+];
+
+
+function detectarReferencias(nombreArchivo) {
+
+    // Extraer exclusivamente el contenido de los paréntesis
+    const parentesis = [
+        ...String(nombreArchivo || "").matchAll(/\(([^)]*)\)/g)
+    ].map(match => match[1].toLowerCase());
+
+    // Buscar todas las referencias del catálogo
+    return referenciasArchivos.filter(referencia =>
+        parentesis.some(contenido =>
+            contenido.includes(referencia.buscar.toLowerCase())
+        )
+    );
+}
+
 
 function crearFilaArchivo(item) {
     const fila = document.createElement("div");
@@ -584,12 +659,12 @@ function crearFilaArchivo(item) {
     const nombre = document.createElement("a");
     nombre.href = "#";
     nombre.textContent = item.nombre;
-    
+
     const extension = (item.extension || "").toLowerCase();
-    
+
     const etiqueta = document.createElement("span");
     etiqueta.textContent = extension.toUpperCase();
-    
+
     Object.assign(etiqueta.style, {
         display: "inline-block",
         width: "32px",
@@ -615,7 +690,7 @@ function crearFilaArchivo(item) {
 
         archivoSeleccionado =
             archivoSeleccionado?.ruta === item.ruta ? null : item;
-        
+
         mostrarHistorialCronologico();
 
         if (letraActiva !== null) {
@@ -625,9 +700,38 @@ function crearFilaArchivo(item) {
         actualizarResultadosBusqueda();
     });
 
-    
     fila.appendChild(etiqueta);
     fila.appendChild(nombre);
+
+    // =========================
+    // ETIQUETAS DE REFERENCIAS
+    // =========================
+
+    const referencias = detectarReferencias(item.nombre);
+
+    referencias.forEach(referencia => {
+        const etiquetaRef = document.createElement("span");
+
+        etiquetaRef.textContent = referencia.etiqueta;
+
+        Object.assign(etiquetaRef.style, {
+            display: "inline-block",
+            padding: "2px 5px",
+            background: referencia.fondo,
+            color: referencia.texto,
+            borderRadius: "4px",
+            fontSize: "0.70em",
+            fontWeight: "bold",
+            verticalAlign: "middle",
+            whiteSpace: "nowrap"
+        });
+
+        fila.appendChild(etiquetaRef);
+    });
+
+    // =========================
+    // BOTONES DE DESCARGA
+    // =========================
 
     if (archivoSeleccionado?.ruta === item.ruta) {
         const descargar = document.createElement("a");
@@ -660,6 +764,8 @@ function crearFilaArchivo(item) {
     }
 
     return fila;
+}
+
 }
 
 function mostrarHistorialCronologico() {
