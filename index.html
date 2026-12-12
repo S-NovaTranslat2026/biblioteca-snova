@@ -265,7 +265,7 @@ a:hover {
 
 
 <div class="header-info">
-  <div>Última actualización: 12/12/2026 18:26:21</div>
+  <div>Última actualización: 12/12/2026 18:28:48</div>
   <div>Total de la biblioteca: 1451 archivos</div>
 </div>
 
@@ -736,13 +736,13 @@ function crearFilaArchivo(item) {
     if (archivoSeleccionado?.ruta === item.ruta) {
         const descargar = document.createElement("a");
         descargar.href = item.ruta;
-        descargar.innerHTML = '<span style="font-size:1.9em;">📥</span>';
+        descargar.innerHTML = '<span style="font-size:1.3em;">📥</span>';
         descargar.title = "Descargar archivo";
 
         Object.assign(descargar.style, {
             display: "inline-block",
             marginLeft: "60px",
-            padding: "4px 10px",
+            padding: "1px 5px",
             background: "#245a81",
             color: "#ffffff",
             borderRadius: "5px",
