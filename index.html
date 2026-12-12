@@ -265,7 +265,7 @@ a:hover {
 
 
 <div class="header-info">
-  <div>Última actualización: 12/12/2026 18:30:33</div>
+  <div>Última actualización: 12/12/2026 18:34:03</div>
   <div>Total de la biblioteca: 1451 archivos</div>
 </div>
 
@@ -753,7 +753,7 @@ function crearFilaArchivo(item) {
 
         const verLink = document.createElement("button");
         verLink.type = "button";
-        verLink.textContent = "🔗";
+        verLink.innerHTML = '<span style="font-size:1.9em;">🔗</span>';
         verLink.textContent = "Ruta Enlace";
 
         verLink.addEventListener("click", () => {
